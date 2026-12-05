@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clean Plate">
+<title>Clean Plate Club</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@72,900,100&display=swap">
+<style>
+:root{--bg:#e8ecee;--panel:#f7f9fa;--ink:#1b2024;--mut:#5d676e;--tile:#cfd6db;--tfg:#47525a;--ok:#0f7a52;--okfg:#fff;--line:#c4ccd1;--blue:#1a3a8f;--sel:#1a3a8f;--y:#f5c400;--yfg:#1b2024;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191b;--panel:#1f2428;--ink:#eceeef;--mut:#98a2a8;--tile:#2d3338;--tfg:#b5bdc2;--ok:#2fa878;--okfg:#06241a;--line:#30373c;--sel:#f5c400;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16191b;--panel:#1f2428;--ink:#eceeef;--mut:#98a2a8;--tile:#2d3338;--tfg:#b5bdc2;--ok:#2fa878;--okfg:#06241a;--line:#30373c;--sel:#f5c400;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;-webkit-text-size-adjust:100%;touch-action:manipulation;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito",-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.plate{position:relative;text-align:center;color:var(--blue);background:linear-gradient(#8fc7ff,#fdfdf9 60%);border:5px solid var(--blue);border-radius:18px;padding:14px 22px 0;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.plate::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--blue);border-radius:11px;opacity:.55;pointer-events:none}
+.plate i{position:absolute;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa4b4);box-shadow:0 0 0 1px #8b95a6}
+.plate i:first-child{left:12px}.plate i:last-child{right:12px}
+h1{margin:0;font:900 clamp(19px,6.3vw,30px)/1.2 "Fraunces","Nunito",sans-serif;letter-spacing:0;display:inline-block;background:var(--blue);color:#fff;padding:3px 16px 5px;border-radius:9px;box-shadow:0 3px 0 rgba(0,0,0,.25);margin-bottom:7px}
+.fam{font:italic 600 15px/1.2 "Lora",Georgia,serif;color:var(--blue);margin:0 0 5px}
+.num{font-family:"Fraunces","Nunito",serif;font-weight:900;font-size:clamp(32px,10vw,44px);line-height:1;margin:0 0 2px;letter-spacing:.02em;text-shadow:1px 1px 0 #fff,-1px -1px 0 rgba(0,0,0,.2)}
+.plate .pc{font:italic 600 15px/1.3 "Lora",Georgia,serif;color:var(--blue);margin-bottom:3px}
+.plate h1,.plate .num,.plate .pc,.plate .pl,.plate .fam{position:relative;z-index:1}
+.stk{position:absolute;top:-10px;right:16px;width:30px;height:30px;border-radius:7px;background:var(--y);color:#1b2024;font:900 14px/30px "Fraunces","Nunito",sans-serif;transform:rotate(5deg);box-shadow:0 1px 0 rgba(0,0,0,.3);z-index:2}
+.mtn{position:absolute;left:5px;bottom:5px;width:calc(100% - 10px);height:38px;color:var(--blue);opacity:.16;border-radius:0 0 12px 12px;z-index:0}
+.pl{display:flex;justify-content:center;align-items:baseline;gap:6px;font:italic 600 16px "Lora",Georgia,serif;margin-top:6px}
+.nm{width:104px;margin:0;background:transparent;border:0;border-bottom:1.5px dashed rgba(26,58,143,.5);border-radius:0;text-align:center;font:italic 600 16px "Lora",Georgia,serif;color:var(--blue);padding:2px 4px}
+.nm::placeholder{color:#6f7fb0}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}60%{transform:translateY(0)}80%{transform:translateY(-3px)}}
+.car.hop svg{animation:hop .45s ease}
+.scene{position:relative;z-index:1;height:96px;margin:8px -22px 0;border-radius:0 0 13px 13px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{position:absolute;right:44px;top:12px;width:26px;height:26px;border-radius:50%;background:#f5c400;box-shadow:0 0 0 4px rgba(245,196,0,.3)}
+.road{position:absolute;left:0;right:0;bottom:0;height:30px;background:#3b4148}
+.road::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:repeating-linear-gradient(90deg,#f5c400 0 12px,transparent 12px 24px)}
+.car{position:absolute;bottom:7px;left:6px;width:62px;height:30px;transition:left .5s ease}
+.car svg{display:block;width:100%;height:100%}
+.flag{position:absolute;right:8px;bottom:26px;font-size:24px;line-height:1}
+.bar{height:8px;background:var(--tile);border-radius:4px;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.sub{color:var(--mut);margin:0;font-size:14px}
+.win{background:var(--y);color:var(--yfg);padding:12px 14px;border-radius:10px;font-weight:800;margin-top:14px;display:none}
+.map{width:100%;height:auto;display:block;margin-top:14px}
+.st{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;fill:var(--tile);stroke:var(--bg);stroke-width:1.5;stroke-linejoin:round;cursor:pointer}
+.st.on{fill:var(--ok)}
+.st.sel{stroke:var(--sel);stroke-width:4}
+.lb{font:800 19px "Nunito",-apple-system,system-ui,sans-serif;fill:var(--tfg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lb.on{fill:var(--okfg)}
+.chips{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}
+.chips small{grid-column:1/-1}
+.chips .t{min-width:0;padding:0;font-size:13px}
+.chips small{color:var(--mut);font-size:13px}
+.t{border:0;border-radius:8px;background:var(--tile);color:var(--tfg);font:800 15px "Nunito",-apple-system,system-ui,sans-serif;padding:0 14px;min-height:44px;min-width:48px;cursor:pointer}
+.t.on{background:var(--ok);color:var(--okfg)}
+.t.sel{outline:3px solid var(--sel);outline-offset:1px}
+.pick{margin-top:14px;padding:12px 14px;background:var(--panel);border-left:6px solid var(--sel);border-radius:4px 12px 12px 4px}
+.pick h2{font:900 22px/1.2 "Fraunces","Nunito",sans-serif;margin:0 0 8px}
+.sec{margin-top:30px;padding-top:18px;border-top:2px solid var(--line)}
+.sec h2{font:900 20px/1.2 "Fraunces","Nunito",sans-serif;margin:0 0 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=date]{font:inherit;padding:10px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+button.b{font:inherit;font-weight:800;padding:12px 18px;min-height:46px;border-radius:8px;border:2px solid var(--y);background:var(--y);color:var(--yfg);cursor:pointer}
+button.b.g{background:transparent;border-color:var(--line);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.s{padding:0 10px;border-left:2px solid var(--line)}.s:first-child{padding-left:0;border:0}
+.s b{display:block;font:900 30px/1.15 "Fraunces","Nunito",sans-serif}.s span{color:var(--mut);font-size:13px;line-height:1.2;display:block}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+li:last-child{border:0}
+.tx{font:inherit;width:100%;padding:9px;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea.tx{font-size:16px;resize:none;margin:8px 0}
+.hint{color:var(--mut);font-size:13px;margin-top:8px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0;margin-top:26px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="plate"><i></i><h1>Clean Plate Club</h1><div class="fam">The Stucke Family Plate Hunt</div><div class="num" id="count">0 / 50</div><div class="pc" id="pct">0% complete</div><label class="pl">Player: <input class="nm" type="text" id="name" placeholder="Add your name" maxlength="30"></label><div class="scene" aria-hidden="true"><svg viewBox="0 0 300 58" preserveAspectRatio="none"><path d="M0 58V32l30-16 28 18 36-22 40 24 34-18 44 22 38-16 50 18v16z" fill="#8fb3e3"/><path d="M0 58V44q40-14 80-2t90-4 60 4 70-2v18z" fill="#3f9f72"/></svg><span class="sun"></span><div class="road"></div><span class="flag">🏁</span><span class="car" id="car"><svg viewBox="0 7 62 30" aria-hidden="true"><path d="M3 26V21q0-4 4-4h8l5-8q1-1 3-1h16q2 0 3 1l5 8h6q4 0 5 4v5z" fill="#d6342c"/><path d="M19 17l4.5-6.5H32V17zM35 10.5h5l4.5 6.5H35z" fill="#d4ecff"/><path d="M3 24h56" stroke="#a82019" stroke-width="1.5"/><circle cx="57" cy="21" r="2.2" fill="#ffe27a"/><rect x="3" y="20" width="2.5" height="3.5" rx="1" fill="#fff"/><circle cx="15" cy="27" r="6.5" fill="#262a2e"/><circle cx="15" cy="27" r="2.8" fill="#d9dde0"/><circle cx="46" cy="27" r="6.5" fill="#262a2e"/><circle cx="46" cy="27" r="2.8" fill="#d9dde0"/></svg></span></div><i></i></div>
+<p class="sub">Tap a state on the map when you spot its license plate.</p>
+<div class="win" id="win"></div>
+
+<svg class="map" id="map" viewBox="0 0 960 600" role="img" aria-label="Map of the United States"></svg>
+<div class="chips" id="chips"><small>Small states:</small></div>
+
+<div class="pick" id="panel">
+<h2 id="ptitle">Pick a state</h2>
+<div class="row" id="pctl" style="display:none">
+<input type="date" id="pdate">
+<button class="b" id="psave">Mark found</button>
+<button class="b g" id="pdel">Remove</button>
+</div>
+<p class="hint" id="phint" style="margin:0">Tap a state to log it. You can change the date if you spotted it earlier.</p>
+</div>
+
+<section class="sec">
+<h2>Your stats</h2>
+<div class="stats">
+<div class="s"><b id="sFound">0</b><span>found</span></div>
+<div class="s"><b id="sLeft">50</b><span>to go</span></div>
+<div class="s"><b id="sDays">0</b><span id="sDaysL">days so far</span></div>
+<div class="s"><b id="sAvg">–</b><span>days per state</span></div>
+</div>
+<div class="row" style="margin-top:14px"><span class="sub">Game started</span><input type="date" id="start"></div>
+</section>
+
+<section class="sec">
+<h2>Found so far</h2>
+<ul id="list"></ul>
+<p class="hint" id="empty">Nothing yet. Keep your eyes on the road (well, passenger eyes).</p>
+</section>
+
+<section class="sec">
+<h2>Share with the Fam</h2>
+<textarea class="tx" id="msg" rows="4" readonly></textarea>
+<div class="row"><button class="b" id="share">Share my progress</button><span class="hint" id="sst" style="margin:0"></span></div>
+<p class="hint">Send it to your family group chat so everyone can compare scores.</p>
+</section>
+
+<button class="link" id="reset">Reset everything</button>
+<p class="hint">Your list is saved on this device only, so each person tracks their own game. Tip: add the app to your Home Screen first, then start playing.</p>
+</main>
+<script>
+var NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+var PATHS={"AL":"M638,485L638,485L638,485ZM632,378L679,374L692,420L699,433L695,443L700,461L651,466L653,482L643,474L637,482L632,448L634,380Z","AK":"M109,536L109,536L109,536ZM108,551L108,551L108,551ZM105,552L105,552L105,552ZM104,552L104,552L104,552ZM104,552L104,552L104,552ZM104,559L104,559L104,559ZM103,554L103,554L103,554ZM103,543L103,543L103,543ZM102,554L102,554L102,554ZM100,544L100,544L100,544ZM98,561L101,557L103,558L99,561ZM97,550L97,550L97,550ZM95,572L95,572L95,572ZM94,573L94,573L94,573ZM92,566L97,562L102,562L102,566L100,565L95,571ZM92,574L92,574L92,574ZM88,578L88,578L88,578ZM83,576L83,576L83,576ZM83,575L83,575L83,575ZM81,572L81,572L81,572ZM78,574L78,574L78,574ZM74,578L74,578L74,578ZM73,577L73,577L73,577ZM71,585L71,585L71,585ZM72,578L72,578L72,578ZM71,584L71,584L71,584ZM70,585L70,585L70,585ZM70,582L70,582L70,582ZM69,585L69,585L69,585ZM69,583L69,583L69,583ZM68,581L68,581L68,581ZM67,584L67,584L67,584ZM70,555L70,555L70,555ZM67,580L67,580L67,580ZM69,555L69,555L69,555ZM65,581L65,581L65,581ZM66,555L66,555L66,555ZM62,581L62,581L62,581ZM61,581L61,581L61,581ZM60,582L60,582L60,582ZM57,583L57,583L57,583ZM65,516L65,516L65,516ZM55,586L55,586L55,586ZM55,579L55,579L55,579ZM46,587L46,587L46,587ZM44,587L44,587L44,587ZM43,587L43,587L43,587ZM42,588L42,588L42,588ZM42,586L42,586L42,586ZM40,586L40,586L40,586ZM39,588L39,588L39,588ZM44,539L49,538L50,542L48,543ZM31,591L37,587L40,589L36,591ZM50,496L56,494L63,492L65,492L64,496L70,497L73,496L70,492L71,489L66,488L65,484L62,480L58,477L61,473L66,474L69,471L71,467L74,464L77,464L80,461L85,461L88,458L93,459L94,461L97,461L100,461L99,463L103,465L107,463L112,465L117,465L120,466L124,464L131,467L145,538L149,538L152,536L152,539L160,544L161,546L164,543L164,540L167,537L174,543L178,545L187,554L189,557L197,558L200,563L198,569L195,566L191,565L186,561L185,556L180,555L178,550L174,548L168,541L172,549L170,548L166,550L161,548L158,546L149,543L138,541L133,543L124,539L121,535L117,539L119,544L113,545L110,550L105,552L104,550L106,549L104,547L105,544L105,540L110,535L108,535L105,538L99,548L94,552L98,554L94,560L91,561L84,567L84,569L81,570L76,574L75,576L70,577L66,580L55,583L52,585L46,585L48,582L56,581L61,576L66,576L68,573L74,570L80,564L81,557L83,554L78,556L77,554L75,557L72,553L70,552L64,555L63,549L65,548L63,542L57,544L52,538L54,534L50,530L53,525L57,521L58,518L60,517L63,519L66,516L70,517L72,515L70,509L71,506L67,508L60,507L58,508L54,506L55,500ZM24,593L29,590L31,591ZM23,594L23,594L23,594ZM21,592L21,592L21,592ZM28,564L28,564L28,564ZM22,591L22,591L22,591ZM20,593L20,593L20,593ZM20,592L20,592L20,592ZM19,593L19,593L19,593ZM26,559L26,559L26,559ZM16,593L16,593L16,593ZM14,593L14,593L14,593ZM13,594L13,594L13,594ZM34,510L39,510L41,513L44,514L40,516L38,513ZM7,593L7,593L7,593ZM23,531L23,531L23,531ZM23,530L23,530L23,530ZM0,593L0,593L0,593ZM-6,592L-6,592L-6,592ZM-7,592L-7,592L-7,592ZM-7,590L-7,590L-7,590ZM-8,591L-8,591L-8,591ZM-9,591L-9,591L-9,591ZM-10,590L-10,590L-10,590ZM-11,592L-11,592L-11,592ZM-15,592L-15,592L-15,592ZM-16,589L-16,589L-16,589ZM-18,590L-18,590L-18,590ZM-20,588L-20,588L-20,588ZM-23,589L-23,589L-23,589ZM-23,589L-23,589L-23,589ZM-23,587L-23,587L-23,587ZM-25,590L-25,590L-25,590ZM-26,591L-26,591L-26,591ZM-30,583L-30,583L-30,583ZM-35,584L-35,584L-35,584ZM-34,581L-34,581L-34,581ZM-36,582L-36,582L-36,582ZM-36,580L-36,580L-36,580ZM-40,579L-40,579L-40,579ZM-44,573L-44,573L-44,573ZM-51,567L-51,567L-51,567ZM-51,566L-51,566L-51,566ZM-51,566L-51,566L-51,566ZM-55,567L-55,567L-55,567ZM-57,562L-57,562L-57,562ZM195,567L195,567L195,567ZM194,568L194,568L194,568ZM194,568L194,568L194,568ZM193,568L193,568L193,568ZM192,566L192,566L192,566ZM186,558L186,558L186,558ZM186,559L186,559L186,559ZM186,559L186,559L186,559ZM188,570L188,570L188,570ZM185,561L185,561L185,561ZM184,560L184,560L184,560ZM185,567L185,567L185,567ZM186,572L186,572L186,572ZM184,566L184,566L184,566ZM183,566L183,566L183,566ZM183,568L183,568L183,568ZM182,564L184,560L190,565L193,571L187,568ZM179,554L179,554L179,554ZM182,565L182,565L182,565ZM180,565L180,565L180,565ZM178,558L179,556L183,555L186,558L182,560L180,563ZM172,547L175,548L178,553L177,557L176,554ZM171,546L171,546L171,546ZM169,543L169,543L169,543ZM171,556L175,554L178,564L173,560ZM169,548L169,548L169,548ZM171,557L171,557L171,557ZM167,547L167,547L167,547ZM167,549L167,549L167,549ZM166,552L169,549L173,550L174,554L171,553L171,556ZM127,541L127,541L127,541ZM126,541L126,541L126,541ZM120,537L120,537L120,537ZM120,539L120,539L120,539ZM120,542L120,542L120,542ZM119,546L119,546L119,546ZM119,543L119,543L119,543ZM118,539L118,539L118,539Z","AZ":"M143,400L146,385L160,369L154,350L157,326L170,326L173,308L261,323L243,449L205,443L140,405Z","CO":"M273,233L356,242L389,245L388,267L384,335L367,334L261,323Z","FL":"M802,585L802,585L802,585ZM800,586L800,586L800,586ZM795,589L795,589L795,589ZM781,595L781,595L781,595ZM777,596L777,596L777,596ZM774,596L774,596L774,596ZM765,549L765,549L765,549ZM758,597L758,597L758,597ZM709,487L709,487L709,487ZM700,461L703,467L754,464L768,459L775,478L792,503L794,514L807,536L811,565L807,577L794,580L788,569L750,525L750,502L729,483L716,480L703,493L684,480L670,478L653,482L651,466Z","GA":"M679,374L702,371L724,368L720,375L759,408L774,428L768,459L754,464L703,467L700,461L695,443L699,433L692,420Z","IN":"M630,226L642,224L675,222L682,280L672,290L666,306L637,310L630,315L637,293Z","KS":"M388,267L502,271L514,290L515,338L384,335Z","ME":"M925,113L925,113L925,113ZM924,114L924,114L924,114ZM922,110L922,110L922,110ZM918,114L918,114L918,114ZM919,123L919,123L919,123ZM917,117L917,117L917,117ZM916,114L916,114L916,114ZM896,148L890,142L877,101L886,85L885,66L892,47L898,51L907,45L915,49L924,78L942,93L936,104L923,112L917,108L914,123L899,136Z","MA":"M913,184L913,184L913,184ZM904,185L904,185L904,185ZM858,165L870,162L889,158L895,152L895,163L906,174L917,174L899,183L897,180L896,179L885,175L858,181Z","MN":"M472,69L503,69L508,63L511,75L523,80L535,77L555,86L587,88L573,96L552,119L548,133L539,145L541,163L566,182L567,190L483,192L483,152L477,145L482,137L477,100Z","NJ":"M836,242L837,240L838,237L847,227L837,217L842,201L856,205L856,213L856,214L853,218L860,233L850,250L836,242Z","NC":"M851,324L851,324L851,324ZM850,344L850,344L850,344ZM744,329L846,311L846,318L834,327L849,324L852,332L837,350L843,357L825,364L821,378L810,380L786,362L766,365L760,359L738,361L724,368L702,371L702,365L736,340Z","ND":"M371,64L472,69L477,100L482,137L365,132Z","OK":"M367,334L384,335L515,338L515,349L519,374L518,414L505,407L484,413L469,412L417,392L419,348L366,345Z","PA":"M744,205L756,197L757,203L828,189L842,201L837,217L847,227L838,237L832,241L770,253L753,256L749,235Z","SD":"M363,153L365,132L482,137L477,145L483,152L483,192L483,215L469,206L457,208L450,203L360,198Z","TX":"M366,345L419,348L417,392L469,412L484,413L505,407L518,414L526,416L526,416L527,428L527,451L537,469L532,502L514,510L502,521L482,533L475,532L462,555L462,588L428,574L421,550L406,532L399,514L384,498L362,497L351,513L325,496L318,472L292,445L291,440L357,446Z","WY":"M363,153L360,198L356,242L273,233L240,228L243,206L252,151L254,140Z","CT":"M858,181L885,175L888,190L872,196L861,205Z","MO":"M494,258L562,255L568,260L569,275L592,294L588,308L604,319L612,334L607,346L606,346L605,346L602,357L591,358L594,347L515,349L515,338L514,290L502,271Z","WV":"M722,290L727,289L738,265L748,257L749,235L753,256L770,253L772,264L792,249L801,256L791,262L778,281L772,282L765,304L742,315L736,308L722,296Z","IL":"M568,260L575,244L573,237L584,232L586,220L578,212L624,209L630,226L637,293L630,315L612,334L604,319L588,308L592,294L569,275Z","NM":"M261,323L367,334L366,345L357,446L291,440L292,445L260,441L259,451L243,449Z","AR":"M515,349L594,347L591,358L602,357L594,380L581,405L580,426L527,428L526,416L526,416L518,414L519,374Z","CA":"M76,368L76,368L76,368ZM74,378L74,378L74,378ZM68,366L68,366L68,366ZM64,353L64,353L64,353ZM57,368L57,368L57,368ZM56,349L56,349L56,349ZM49,349L49,349L49,349ZM46,348L46,348L46,348ZM32,157L99,176L99,176L82,241L110,284L154,350L160,369L146,385L143,400L98,395L95,376L80,356L64,344L48,339L49,323L34,287L39,281L31,270L35,253L20,225L24,206L18,194L31,170Z","DE":"M836,242L836,242L836,242ZM832,241L838,237L837,240L850,266L839,268Z","HI":"M301,575L305,563L327,580L304,591ZM287,549L287,549L287,549ZM287,558L287,558L287,558ZM280,549L280,549L280,549ZM274,545L274,545L274,545ZM254,534L254,534L254,534ZM223,524L223,524L223,524ZM213,528L213,528L213,528Z","IA":"M483,192L567,190L571,207L578,212L586,220L584,232L573,237L575,244L568,260L562,255L494,258L491,238L483,215Z","KY":"M612,334L630,315L637,310L666,306L672,290L682,280L722,290L722,296L736,308L718,329L709,333L635,340L607,346ZM606,346L605,346L606,346Z","MD":"M837,280L836,280L837,280ZM834,277L834,277L834,277ZM826,264L826,264L826,264ZM770,253L832,241L839,268L850,266L849,276L842,279L828,270L828,277L814,269L815,265L813,263L801,256L792,249L772,264Z","MI":"M667,129L667,129L667,129ZM655,132L655,132L655,132ZM653,131L653,131L653,131ZM652,136L652,136L652,136ZM651,133L651,133L651,133ZM649,140L649,140L649,140ZM646,147L646,147L646,147ZM645,150L645,150L645,150ZM636,137L636,137L636,137ZM642,224L650,208L642,181L645,157L653,145L664,139L665,130L686,137L692,160L683,174L688,177L699,165L710,187L697,218L675,222ZM592,91L592,91L592,91ZM576,121L591,114L609,99L609,110L623,118L660,109L659,115L671,113L683,125L651,128L630,133L623,150L618,145L618,145L613,133L581,126L577,121L577,121Z","MS":"M635,485L635,485L635,485ZM629,485L629,485L629,485ZM625,486L625,486L625,486ZM622,486L622,486L622,486ZM580,426L581,405L594,380L632,378L634,380L632,448L637,482L615,487L610,469L574,471L575,460L586,441Z","MT":"M195,38L371,64L365,132L363,153L254,140L252,151L233,146L221,147L211,116L203,113L210,95L193,73L190,60Z","NH":"M873,109L877,101L890,142L896,148L895,152L889,158L870,162L867,143L868,126L874,120Z","NY":"M885,192L885,192L885,192ZM885,196L885,196L885,196ZM883,195L883,195L883,195ZM856,214L853,218L856,214ZM803,151L803,151L803,151ZM802,151L802,151L802,151ZM756,197L768,183L763,173L772,169L797,166L807,158L802,144L822,121L844,116L848,137L858,165L858,181L861,205L886,198L870,211L856,213L856,205L842,201L828,189L757,203Z","OH":"M710,219L710,219L710,219ZM708,219L708,219L708,219ZM675,222L697,218L714,224L726,219L744,205L749,235L748,257L738,265L727,289L722,290L682,280Z","OR":"M70,69L85,90L101,93L137,93L168,100L173,111L155,137L155,148L147,187L99,176L99,176L99,176L32,157L32,137L43,121L64,69Z","TN":"M602,357L605,346L606,346L607,346L635,340L709,333L744,329L736,340L702,365L702,371L679,374L632,378L594,380Z","UT":"M195,198L243,206L240,228L273,233L261,323L173,308Z","VA":"M837,283L837,283L837,283ZM842,279L849,276L843,297ZM837,280L836,280L837,280ZM736,308L742,315L765,304L772,282L778,281L791,262L801,256L813,263L815,265L814,269L813,276L833,283L832,294L846,311L744,329L709,333L718,329Z","WA":"M92,50L92,50L92,50ZM97,24L97,24L97,24ZM97,20L97,20L97,20ZM96,23L96,23L96,23ZM94,30L94,30L94,30ZM94,17L94,17L94,17ZM92,19L92,19L92,19ZM94,12L94,12L94,12ZM90,21L90,21L90,21ZM90,18L90,18L90,18ZM181,35L168,91L168,100L137,93L101,93L85,90L70,69L62,66L65,56L68,19L76,26L93,32L95,51L100,37L98,14Z","WI":"M632,144L632,144L632,144ZM626,148L626,148L626,148ZM575,111L575,111L575,111ZM574,114L574,114L574,114ZM572,113L572,113L572,113ZM571,115L571,115L571,115ZM571,112L571,112L571,112ZM570,111L570,111L570,111ZM570,116L570,116L570,116ZM567,112L567,112L567,112ZM552,119L567,113L576,121L577,121L577,121L581,126L613,133L618,145L618,145L623,150L618,163L631,150L626,162L621,192L624,209L578,212L571,207L567,190L566,182L541,163L539,145L548,133Z","NE":"M360,198L450,203L457,208L469,206L483,215L491,238L494,258L502,271L388,267L389,245L356,242Z","SC":"M724,368L738,361L760,359L766,365L786,362L810,380L799,401L780,417L774,428L759,408L720,375Z","ID":"M168,100L168,91L181,35L195,38L190,60L193,73L210,95L203,113L211,116L221,147L233,146L252,151L243,206L195,198L147,187L155,148L155,137L173,111Z","NV":"M99,176L99,176L147,187L195,198L173,308L170,326L157,326L154,350L110,284L82,241Z","VT":"M844,116L873,109L874,120L868,126L867,143L870,162L858,165L848,137Z","LA":"M628,489L628,489L628,489ZM619,490L619,490L619,490ZM614,502L614,502L614,502ZM600,512L600,512L600,512ZM597,513L597,513L597,513ZM593,514L593,514L593,514ZM568,503L568,503L568,503ZM527,428L580,426L586,441L575,460L574,471L610,469L615,487L617,505L599,507L592,514L570,498L562,505L545,500L532,502L537,469L527,451Z","RI":"M897,180L899,183L897,180ZM894,181L894,181L894,181ZM894,185L894,185L894,185ZM893,193L893,193L893,193ZM888,190L885,175L896,179Z"},CEN={"AL":[664,433],"AK":[105,502],"AZ":[207,362],"CO":[312,283],"FL":[772,517],"GA":[733,431],"IN":[658,269],"KS":[420,302],"ME":[906,90],"MA":[888,167],"MN":[516,116],"NJ":[847,211],"NC":[807,345],"ND":[403,100],"OK":[480,375],"PA":[810,219],"SD":[449,169],"TX":[448,473],"WY":[292,190],"CT":[869,188],"MO":[551,309],"WV":[749,289],"IL":[602,261],"NM":[307,385],"AR":[553,383],"CA":[85,313],"DE":[843,262],"HI":[311,578],"IA":[521,224],"KY":[692,309],"MD":[823,256],"MI":[673,197],"MS":[606,420],"MT":[258,94],"NH":[879,147],"NY":[831,164],"OH":[709,254],"OR":[112,136],"TN":[679,355],"UT":[224,273],"VA":[798,295],"WA":[130,58],"WI":[586,159],"NE":[421,235],"SC":[775,389],"ID":[188,160],"NV":[137,236],"VT":[857,125],"LA":[553,450],"RI":[890,181]},SMALL=["VT","NH","MA","RI","CT","NJ","DE","MD"];
+function $(i){return document.getElementById(i);}
+var KEY="platehunt-v1", D={found:{},start:""}, sel=null, tiles={}, labels={};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.found){D=o;}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function diff(a,b){return Math.round((pd(b)-pd(a))/864e5);}
+function fmt(s){return pd(s).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});}
+var NS="http://www.w3.org/2000/svg",M=document.getElementById("map"),chips={};
+Object.keys(PATHS).forEach(function(s){
+ var p=document.createElementNS(NS,"path");p.setAttribute("d",PATHS[s]);p.setAttribute("class","st");
+ p.setAttribute("aria-label",NAMES[s]);p.onclick=function(){pick(s);};M.appendChild(p);tiles[s]=p;
+ if(SMALL.indexOf(s)<0){var t=document.createElementNS(NS,"text");t.setAttribute("class","lb");
+  t.setAttribute("x",CEN[s][0]);t.setAttribute("y",CEN[s][1]);t.textContent=s;M.appendChild(t);labels[s]=t;}});
+SMALL.forEach(function(s){var b=document.createElement("button");b.className="t";b.textContent=s;
+ b.setAttribute("aria-label",NAMES[s]);b.onclick=function(){pick(s);};$("chips").appendChild(b);chips[s]=b;});
+function pick(s){sel=s;render();$("panel").scrollIntoView({block:"nearest",behavior:"smooth"});}
+$("psave").onclick=function(){
+ if(!sel)return;if(!D.found[sel])honk();var v=$("pdate").value||today();
+ D.found[sel]=v;
+ if(!D.start){D.start=v;}else if(v<D.start){D.start=v;}
+ save();render();};
+$("pdel").onclick=function(){if(sel&&D.found[sel]){delete D.found[sel];save();render();}};
+$("start").onchange=function(){D.start=this.value;save();render();};
+$("reset").onclick=function(){
+ if(this.dataset.arm){D={found:{},start:"",name:D.name||""};sel=null;save();this.dataset.arm="";this.textContent="Reset everything";render();}
+ else{this.dataset.arm="1";this.textContent="Tap again to erase all progress";var me=this;setTimeout(function(){me.dataset.arm="";me.textContent="Reset everything";},4000);}};
+function render(){
+ var keys=Object.keys(D.found),n=keys.length;
+ for(var s in tiles){tiles[s].setAttribute("class","st"+(D.found[s]?" on":"")+(s===sel?" sel":""));
+  if(labels[s])labels[s].setAttribute("class","lb"+(D.found[s]?" on":""));
+  if(chips[s])chips[s].className="t"+(D.found[s]?" on":"")+(s===sel?" sel":"");}
+ if(sel&&tiles[sel])M.insertBefore(tiles[sel],labels[sel]||null);
+ $("count").textContent=n+" / 50";$("pct").textContent=Math.round(n/50*100)+"% complete";
+ $("car").style.left="calc(6px + (100% - 90px) * "+(n/50)+")";
+ if(sel){
+  $("ptitle").textContent=NAMES[sel];$("pctl").style.display="flex";
+  $("pdate").value=D.found[sel]||today();
+  $("psave").textContent=D.found[sel]?"Update date":"Mark found";
+  $("pdel").style.display=D.found[sel]?"":"none";
+  $("phint").textContent=D.found[sel]?"Found on "+fmt(D.found[sel])+".":"Not found yet. Choose the date you saw it.";
+ }
+ var dates=keys.map(function(k){return D.found[k];}).sort();
+ var start=D.start||(dates[0]||"");
+ $("start").value=start;
+ var done=n===50,end=done?dates[dates.length-1]:today();
+ var days=start?Math.max(1,diff(start,end)+1):0;
+ $("sFound").textContent=n;$("sLeft").textContent=50-n;
+ $("sDays").textContent=days;$("sDaysL").textContent=done?"days to find all 50":"days so far";
+ $("sAvg").textContent=n&&days?(days/n).toFixed(1):"–";
+ var w=$("win");
+ if(done){w.style.display="block";w.textContent="🎉 Clean plate! All 50 found in "+days+" days! You started "+fmt(start)+" and finished "+fmt(end)+".";}
+ else w.style.display="none";
+ var L=$("list");L.innerHTML="";
+ keys.sort(function(a,b){return D.found[b]<D.found[a]?-1:D.found[b]>D.found[a]?1:0;}).forEach(function(k){
+  var li=document.createElement("li"),a=document.createElement("span"),d=document.createElement("span");
+  a.textContent=NAMES[k];d.textContent=fmt(D.found[k]);d.style.color="var(--mut)";
+  li.appendChild(a);li.appendChild(d);li.onclick=function(){pick(k);};L.appendChild(li);});
+ $("empty").style.display=n?"none":"block";
+ build();
+}
+function build(){
+ var ks=Object.keys(D.found),n=ks.length,ds=ks.map(function(k){return D.found[k];}).sort(),
+ st=D.start||ds[0]||"",done=n===50,end=done?ds[n-1]:today(),days=st?Math.max(1,diff(st,end)+1):0,
+ miss=Object.keys(NAMES).filter(function(k){return !D.found[k];}),
+ t="\ud83d\ude97 "+(D.name?D.name+"\u2019s":"My")+" Clean Plate Club Score: "+n+"/50 states";
+ if(st)t+=" in "+days+" day"+(days===1?"":"s")+" (started "+fmt(st)+")";
+ t+=done?" \u2014 all 50 found! \ud83c\udf89":(n?"\nStill need: "+miss.join(", "):"");
+ $("msg").value=t;return t;}
+$("name").oninput=function(){D.name=this.value.trim();save();build();};
+$("share").onclick=async function(){
+ var t=build();$("sst").textContent="";
+ try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ try{await navigator.clipboard.writeText(t);$("sst").textContent="Copied! Paste it into your chat.";}
+ catch(e){$("msg").select();$("sst").textContent="Select the text and copy it.";}};
+var AC=null;
+function honk(){
+ try{var c=$("car");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");}catch(e){}
+ try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();if(AC.state==="suspended")AC.resume();
+  var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1500;lp.connect(AC.destination);
+  [0,0.24].forEach(function(d){var t=AC.currentTime+d,g=AC.createGain();g.connect(lp);
+   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.setValueAtTime(0.3,t+0.14);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
+   [392,494].forEach(function(f){var o=AC.createOscillator();o.type="sawtooth";o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+0.22);});});
+ }catch(e){}}
+load();$("name").value=D.name||"";render();
+</script>
+</body>
+</html>
