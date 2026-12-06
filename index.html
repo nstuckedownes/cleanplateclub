@@ -8,95 +8,89 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Clean Plate Club</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@72,900,100&display=swap">
+<meta name="theme-color" content="#1b1147">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&display=swap">
 <style>
-:root{--bg:#e8ecee;--panel:#f7f9fa;--ink:#1b2024;--mut:#5d676e;--tile:#cfd6db;--tfg:#47525a;--ok:#0f7a52;--okfg:#fff;--line:#c4ccd1;--blue:#1a3a8f;--sel:#1a3a8f;--y:#f5c400;--yfg:#1b2024;
+:root{--bg:#f6f3fc;--panel:#fff;--ink:#1a1333;--mut:#6a6388;--tile:#e2dcf0;--tfg:#4b4368;--ok:#e5347a;--okfg:#fff;--line:#d8d0ea;--sel:#5b2a86;--g:linear-gradient(135deg,#ff8a4c,#e5347a);--d:"Bricolage Grotesque","DM Sans",-apple-system,system-ui,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191b;--panel:#1f2428;--ink:#eceeef;--mut:#98a2a8;--tile:#2d3338;--tfg:#b5bdc2;--ok:#2fa878;--okfg:#06241a;--line:#30373c;--sel:#f5c400;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16191b;--panel:#1f2428;--ink:#eceeef;--mut:#98a2a8;--tile:#2d3338;--tfg:#b5bdc2;--ok:#2fa878;--okfg:#06241a;--line:#30373c;--sel:#f5c400;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b1f;--panel:#1a1535;--ink:#f2eefc;--mut:#a49cc4;--tile:#2a2350;--tfg:#c5bde6;--ok:#ff4d94;--line:#2f2858;--sel:#ffb454;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0b1f;--panel:#1a1535;--ink:#f2eefc;--mut:#a49cc4;--tile:#2a2350;--tfg:#c5bde6;--ok:#ff4d94;--line:#2f2858;--sel:#ffb454;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;-webkit-text-size-adjust:100%;touch-action:manipulation;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito",-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;-webkit-text-size-adjust:100%;touch-action:manipulation;background:var(--bg);color:var(--ink);font:16px/1.45 "DM Sans",-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
-.plate{position:relative;text-align:center;color:var(--blue);background:linear-gradient(#8fc7ff,#fdfdf9 60%);border:5px solid var(--blue);border-radius:18px;padding:32px 22px 0;box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.plate::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--blue);border-radius:11px;opacity:.55;pointer-events:none}
-.plate i{position:absolute;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa4b4);box-shadow:0 0 0 1px #8b95a6}
-.plate i:first-child{left:12px}.plate i:last-child{right:12px}
-h1{margin:0;font:900 clamp(19px,6.3vw,30px)/1.2 "Fraunces","Nunito",sans-serif;letter-spacing:0;display:inline-block;background:var(--blue);color:#fff;padding:3px 16px 5px;border-radius:9px;box-shadow:0 3px 0 rgba(0,0,0,.25);margin-bottom:7px}
-.fam{font:italic 600 15px/1.2 "Lora",Georgia,serif;color:var(--blue);margin:0 0 5px}
-.num{font-family:"Fraunces","Nunito",serif;font-weight:900;font-size:clamp(32px,10vw,44px);line-height:1;margin:0 0 2px;letter-spacing:.02em;text-shadow:1px 1px 0 #fff,-1px -1px 0 rgba(0,0,0,.2)}
-.plate .pc{font:italic 600 15px/1.3 "Lora",Georgia,serif;color:var(--blue);margin-bottom:3px}
-.plate h1,.plate .num,.plate .pc,.plate .pl,.plate .fam{position:relative;z-index:2}
-.stk{position:absolute;top:-10px;right:16px;width:30px;height:30px;border-radius:7px;background:var(--y);color:#1b2024;font:900 14px/30px "Fraunces","Nunito",sans-serif;transform:rotate(5deg);box-shadow:0 1px 0 rgba(0,0,0,.3);z-index:2}
-.mtn{position:absolute;left:5px;bottom:5px;width:calc(100% - 10px);height:38px;color:var(--blue);opacity:.16;border-radius:0 0 12px 12px;z-index:0}
-.pl{display:flex;justify-content:center;align-items:baseline;gap:6px;font:italic 600 16px "Lora",Georgia,serif;margin-top:6px}
-.nm{width:104px;margin:0;background:transparent;border:0;border-bottom:1.5px dashed rgba(26,58,143,.5);border-radius:0;text-align:center;font:italic 600 16px "Lora",Georgia,serif;color:var(--blue);padding:2px 4px}
-.nm::placeholder{color:#6f7fb0}
-.car{cursor:pointer}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:28px;padding:26px 20px 0;background:linear-gradient(180deg,#1b1147 0%,#4d2480 36%,#d9457a 72%,#ff9a4d 100%);box-shadow:0 18px 40px -20px rgba(91,42,134,.7)}
+h1{width:max-content;max-width:100%;margin:0 auto;font:800 clamp(28px,8.6vw,36px)/1.1 var(--d);letter-spacing:-.02em;background:linear-gradient(90deg,#ffe36e,#ff8a4c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fam{margin:6px 0 0;font:600 14px/1.2 "DM Sans",sans-serif;opacity:.85}
+.num{margin:10px 0 6px;font:800 clamp(52px,16vw,70px)/1 var(--d);letter-spacing:-.03em;text-shadow:0 4px 26px rgba(255,138,76,.55)}
+.pc{display:inline-block;padding:3px 13px;border-radius:99px;background:rgba(255,255,255,.17);font:700 13px/1.4 "DM Sans",sans-serif}
+.pl{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin:12px auto 0;padding:5px 16px;border-radius:99px;background:rgba(255,255,255,.14);font:600 14px "DM Sans",sans-serif}
+.nm{width:104px;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.45);border-radius:0;text-align:center;font:700 16px "DM Sans",sans-serif;color:#fff;padding:3px 4px}
+.nm::placeholder{color:rgba(255,255,255,.55)}
+.scene{position:relative;height:118px;margin:12px -20px 0;overflow:hidden}
+.scene svg.m{position:absolute;inset:0;width:100%;height:100%}
+.sun{position:absolute;right:17%;bottom:34px;width:84px;height:84px;border-radius:50%;background:linear-gradient(#ffe36e,#ff8a4c)}
+.road{position:absolute;left:0;right:0;bottom:0;height:26px;background:#120a2b}
+.road::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 28px)}
+.flag{position:absolute;right:10px;bottom:22px;font-size:22px;line-height:1}
+.car{position:absolute;bottom:5px;left:6px;width:62px;height:30px;cursor:pointer;transition:left .5s ease}
+.car svg{display:block;width:100%;height:100%}
 .bd{fill:var(--car,#d6342c)}
-.ride{margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:12px;border:2px solid var(--line)}
-.ride b{display:block;font:900 18px/1.2 "Fraunces","Nunito",sans-serif;margin-bottom:10px}
-.cars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.cb{background:var(--tile);border:3px solid transparent;border-radius:10px;padding:8px 2px 4px;cursor:pointer;min-height:44px}
-.cb.on{border-color:var(--sel)}
-.cb svg{display:block;width:100%;height:auto}
-.cb span{display:block;font:700 11px "Nunito",sans-serif;color:var(--tfg);text-align:center;margin-top:2px}
-.dots{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.dt{width:36px;height:36px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
-.dt.on{box-shadow:0 0 0 3px var(--sel)}
 @keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}60%{transform:translateY(0)}80%{transform:translateY(-3px)}}
 .car.hop svg{animation:hop .45s ease}
-.scene{position:relative;z-index:1;height:96px;margin:-10px -22px 0;border-radius:0 0 13px 13px;overflow:hidden}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.sun{position:absolute;right:30px;top:98px;width:26px;height:26px;border-radius:50%;background:#f5c400;box-shadow:0 0 0 4px rgba(245,196,0,.3)}
-.road{position:absolute;left:0;right:0;bottom:0;height:30px;background:#3b4148}
-.road::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:repeating-linear-gradient(90deg,#f5c400 0 12px,transparent 12px 24px)}
-.car{position:absolute;bottom:7px;left:6px;width:62px;height:30px;transition:left .5s ease}
-.car svg{display:block;width:100%;height:100%}
-.flag{position:absolute;right:8px;bottom:26px;font-size:24px;line-height:1}
-.bar{height:8px;background:var(--tile);border-radius:4px;overflow:hidden;margin:14px 0 8px}
-.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
-.sub{color:var(--mut);margin:0;font-size:14px}
-.win{background:var(--y);color:var(--yfg);padding:12px 14px;border-radius:10px;font-weight:800;margin-top:14px;display:none}
+.sub{color:var(--mut);margin:14px 0 0;font-size:14px}
+.win{background:var(--g);color:#fff;padding:12px 14px;border-radius:14px;font-weight:800;margin-top:14px;display:none}
 .map{width:100%;height:auto;display:block;margin-top:14px}
 .st{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;fill:var(--tile);stroke:var(--bg);stroke-width:1.5;stroke-linejoin:round;cursor:pointer}
 .st.on{fill:var(--ok)}
 .st.sel{stroke:var(--sel);stroke-width:4}
-.lb{font:800 19px "Nunito",-apple-system,system-ui,sans-serif;fill:var(--tfg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lb{font:800 17px "DM Sans",-apple-system,system-ui,sans-serif;fill:var(--tfg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .lb.on{fill:var(--okfg)}
 .chips{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}
-.chips small{grid-column:1/-1}
-.chips .t{min-width:0;padding:0;font-size:13px}
-.chips small{color:var(--mut);font-size:13px}
-.t{border:0;border-radius:8px;background:var(--tile);color:var(--tfg);font:800 15px "Nunito",-apple-system,system-ui,sans-serif;padding:0 14px;min-height:44px;min-width:48px;cursor:pointer}
+.chips small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.t{border:0;border-radius:12px;background:var(--tile);color:var(--tfg);font:800 13px "DM Sans",sans-serif;min-width:0;padding:0;min-height:44px;cursor:pointer}
 .t.on{background:var(--ok);color:var(--okfg)}
 .t.sel{outline:3px solid var(--sel);outline-offset:1px}
-.pick{margin-top:14px;padding:12px 14px;background:var(--panel);border-left:6px solid var(--sel);border-radius:4px 12px 12px 4px}
-.pick h2{font:900 22px/1.2 "Fraunces","Nunito",sans-serif;margin:0 0 8px}
-.sec{margin-top:30px;padding-top:18px;border-top:2px solid var(--line)}
-.sec h2{font:900 20px/1.2 "Fraunces","Nunito",sans-serif;margin:0 0 12px}
+.pick{margin-top:14px;padding:14px 16px;background:var(--panel);border-radius:18px;box-shadow:inset 5px 0 0 var(--sel)}
+.pick h2{font:800 22px/1.2 var(--d);margin:0 0 8px;letter-spacing:-.01em}
+.sec{margin-top:30px}
+.sec h2{font:800 20px/1.2 var(--d);margin:0 0 12px;letter-spacing:-.01em}
+.sec h2::before{content:"";display:inline-block;width:7px;height:19px;border-radius:4px;background:var(--g);margin-right:10px;vertical-align:-3px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input[type=date]{font:inherit;padding:10px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
-button.b{font:inherit;font-weight:800;padding:12px 18px;min-height:46px;border-radius:8px;border:2px solid var(--y);background:var(--y);color:var(--yfg);cursor:pointer}
-button.b.g{background:transparent;border-color:var(--line);color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr)}
-.s{padding:0 10px;border-left:2px solid var(--line)}.s:first-child{padding-left:0;border:0}
-.s b{display:block;font:900 30px/1.15 "Fraunces","Nunito",sans-serif}.s span{color:var(--mut);font-size:13px;line-height:1.2;display:block}
+input[type=date]{font:inherit;padding:10px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+button.b{font:800 16px "DM Sans",sans-serif;padding:12px 20px;min-height:46px;border-radius:99px;border:0;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 8px 18px -10px #e5347a}
+button.b.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.s{background:var(--panel);border-radius:16px;padding:10px 10px 9px}
+.s b{display:block;font:800 28px/1.1 var(--d)}
+.s span{display:block;color:var(--mut);font-size:12.5px;line-height:1.2}
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
 li:last-child{border:0}
-.tx{font:inherit;width:100%;padding:9px;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.tx{font:inherit;width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
 textarea.tx{font-size:16px;resize:none;margin:8px 0}
 .hint{color:var(--mut);font-size:13px;margin-top:8px}
 .link{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0;margin-top:26px}
+.ride{margin:12px 0;padding:14px 16px;background:var(--panel);border-radius:18px}
+.ride ol{margin:0;padding-left:20px}
+.ride ol li{display:list-item;border:0;padding:5px 0;cursor:auto;font-weight:600}
+.ride b{display:block;font:800 18px/1.2 var(--d);margin-bottom:10px}
+.cars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cb{background:var(--tile);border:3px solid transparent;border-radius:14px;padding:8px 2px 4px;cursor:pointer;min-height:44px}
+.cb.on{border-color:var(--sel)}
+.cb svg{display:block;width:100%;height:auto}
+.cb span{display:block;font:700 11px "DM Sans",sans-serif;color:var(--tfg);text-align:center;margin-top:2px}
+.dots{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dt{width:36px;height:36px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.dt.on{box-shadow:0 0 0 3px var(--sel)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<div class="plate"><i></i><h1>Clean Plate Club</h1><div class="fam">The Stucke Family Plate Hunt</div><div class="num" id="count">0 / 50</div><div class="pc" id="pct">0% complete</div><label class="pl">Player: <input class="nm" type="text" id="name" placeholder="Your name" maxlength="30"></label><span class="sun"></span><div class="scene" aria-hidden="true"><svg viewBox="0 0 300 58" preserveAspectRatio="none"><path d="M0 58V34L14 28L30 31L52 18L66 24L78 20L98 33L118 27L131 30L160 12L176 22L186 19L214 32L232 26L252 30L274 16L290 24L300 21V58z" fill="#b9d2f0"/><path d="M160 12L148.7 19L153 18L157 20.5L161 18L166 20.5L171 19z" fill="#fff" opacity=".85"/><path d="M0 58V40L24 30L33 33L60 14L70 22L76 20L104 38L128 35L142 41L168 24L180 30L186 28L212 42L236 36L248 40L266 26L280 32L300 29V58z" fill="#8fb3e3"/><path d="M60 14L48.6 22L53 20.5L57 23L61 20.5L66 23L70 22zM168 24L160.4 29L164 28L167 30.5L171 28.5L176 30L180 30z" fill="#fff" opacity=".9"/><path d="M0 58V44q40-14 80-2t90-4 60 4 70-2v18z" fill="#3f9f72"/></svg><div class="road"></div><span class="flag">🏁</span><span class="car" id="car" role="button" tabindex="0" aria-label="Change your car"></span></div><i></i></div>
+<div class="hero"><h1>Clean Plate Club</h1><div class="fam">The Stucke Family Plate Hunt</div><div class="num" id="count">0 / 50</div><div class="pc" id="pct">0% complete</div><label class="pl"><span>Player</span><input class="nm" type="text" id="name" placeholder="Your name" maxlength="30"></label>
+<div class="scene"><span class="sun" aria-hidden="true"></span><svg class="m" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58V34L14 28L30 31L52 18L66 24L78 20L98 33L118 27L131 30L160 12L176 22L186 19L214 32L232 26L252 30L274 16L290 24L300 21V58z" fill="#9b5fc0"/><path d="M0 58V40L24 30L33 33L60 14L70 22L76 20L104 38L128 35L142 41L168 24L180 30L186 28L212 42L236 36L248 40L266 26L280 32L300 29V58z" fill="#5f2f95"/><path d="M0 58V44q40-14 80-2t90-4 60 4 70-2v18z" fill="#2b1357"/></svg><div class="road" aria-hidden="true"></div><span class="flag" aria-hidden="true">🏁</span><span class="car" id="car" role="button" tabindex="0" aria-label="Change your car"></span></div></div>
 <div class="ride" id="ride" hidden><b>Pick your ride</b><div class="cars" id="cars"></div><div class="dots" id="dots"></div><button class="b g" id="rdone" style="margin-top:12px">Done</button></div>
 <p class="sub">Tap a state on the map when you spot its license plate. Tap your car to pick a different ride.</p>
 <div class="win" id="win"></div>
@@ -120,7 +114,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <div class="s"><b id="sFound">0</b><span>found</span></div>
 <div class="s"><b id="sLeft">50</b><span>to go</span></div>
 <div class="s"><b id="sDays">0</b><span id="sDaysL">days so far</span></div>
-<div class="s"><b id="sAvg">–</b><span>days per state</span></div>
+<div class="s"><b id="sBest">0</b><span>best day</span></div>
 </div>
 <div class="row" style="margin-top:14px"><span class="sub">Game started</span><input type="date" id="start"></div>
 </section>
@@ -139,7 +133,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </section>
 
 <button class="link" id="reset">Reset everything</button>
-<p class="hint">Your list is saved on this device only, so each person tracks their own game. Tip: add the app to your Home Screen first, then start playing.</p>
+<p class="hint">Your list is saved on this device only, so each person tracks their own game.</p>
+<div id="a2hs" style="margin-top:18px"><button class="b" id="a2">Add to Home Screen</button>
+<div class="ride" id="a2h" hidden><b>Add it in 3 taps</b><ol><li>Tap the <strong>Share</strong> button in Safari (the square with an arrow, or the ••• menu, then Share).</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>. Do this before you start playing so your progress stays with the app.</li></ol><p class="hint" style="margin:8px 0 0">Not seeing it? Open this page in Safari first.</p></div></div>
 </main>
 <script>
 var NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
@@ -193,7 +189,8 @@ function render(){
  var days=start?Math.max(1,diff(start,end)+1):0;
  $("sFound").textContent=n;$("sLeft").textContent=50-n;
  $("sDays").textContent=days;$("sDaysL").textContent=done?"days to find all 50":"days so far";
- $("sAvg").textContent=n&&days?(days/n).toFixed(1):"–";
+ var BC={},best=0;keys.forEach(function(k){var x=D.found[k];BC[x]=(BC[x]||0)+1;if(BC[x]>best)best=BC[x];});
+ $("sBest").textContent=best;
  var w=$("win");
  if(done){w.style.display="block";w.textContent="🎉 Clean plate! All 50 found in "+days+" days! You started "+fmt(start)+" and finished "+fmt(end)+".";}
  else w.style.display="none";
@@ -254,6 +251,8 @@ function drawRide(){var k=cur(),a=$("cars"),d=$("dots");a.innerHTML="";d.innerHT
 function toggleRide(){var r=$("ride");r.hidden=!r.hidden;}
 $("car").onclick=toggleRide;$("car").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleRide();}};
 $("rdone").onclick=function(){$("ride").hidden=true;};
+$("a2").onclick=function(){$("a2h").hidden=!$("a2h").hidden;};
+if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))$("a2hs").style.display="none";
 load();$("name").value=D.name||"";render();applyCar();drawRide();
 </script>
 </body>
