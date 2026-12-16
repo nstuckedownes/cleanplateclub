@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clean Plate Club">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Clean Plate Club</title>
 <meta name="theme-color" content="#1b1147">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap">
@@ -113,8 +111,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <div class="stats">
 <div class="s"><b id="sFound">0</b><span>found</span></div>
 <div class="s"><b id="sLeft">50</b><span>to go</span></div>
-<div class="s"><b id="sDays">0</b><span id="sDaysL">days so far</span></div>
-<div class="s"><b id="sBest">0</b><span>best day</span></div>
+<div class="s"><b id="sDays">0</b><span id="sDaysL">days elapsed</span></div>
+<div class="s"><b id="sBest">0</b><span>1-day record</span></div>
 </div>
 <div class="row" style="margin-top:14px"><span class="sub">Game started</span><input type="date" id="start"></div>
 </section>
@@ -188,7 +186,7 @@ function render(){
  var done=n===50,end=done?dates[dates.length-1]:today();
  var days=start?Math.max(1,diff(start,end)+1):0;
  $("sFound").textContent=n;$("sLeft").textContent=50-n;
- $("sDays").textContent=days;$("sDaysL").textContent=done?"days to find all 50":"days so far";
+ $("sDays").textContent=days;$("sDaysL").textContent=done?"days to find all 50":"days elapsed";
  var BC={},best=0;keys.forEach(function(k){var x=D.found[k];BC[x]=(BC[x]||0)+1;if(BC[x]>best)best=BC[x];});
  $("sBest").textContent=best;
  var w=$("win");
