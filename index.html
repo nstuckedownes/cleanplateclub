@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clean Plate Club">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Clean Plate Club</title>
 <meta name="theme-color" content="#1b1147">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap">
@@ -20,7 +22,7 @@ body{margin:0;-webkit-text-size-adjust:100%;touch-action:manipulation;background
 main{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .hero{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:28px;padding:26px 20px 0;background:linear-gradient(180deg,#1b1147 0%,#4d2480 36%,#d9457a 72%,#ff9a4d 100%);box-shadow:0 18px 40px -20px rgba(91,42,134,.7)}
 h1{width:max-content;max-width:100%;margin:0 auto;font:800 clamp(28px,8.6vw,36px)/1.1 var(--d);letter-spacing:-.02em;background:linear-gradient(90deg,#ffe36e,#ff8a4c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fam{margin:6px 0 0;font:600 14px/1.2 "DM Sans",sans-serif;opacity:.85}
+.fam{margin:0 0 6px;font:600 14px/1.2 "DM Sans",sans-serif;opacity:.85}
 .num{margin:10px 0 6px;font:800 clamp(52px,16vw,70px)/1 var(--d);letter-spacing:-.03em;text-shadow:0 4px 26px rgba(255,138,76,.55)}
 .pc{display:inline-block;padding:3px 13px;border-radius:99px;background:rgba(255,255,255,.17);font:700 13px/1.4 "DM Sans",sans-serif}
 .pl{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin:12px auto 0;padding:5px 16px;border-radius:99px;background:rgba(255,255,255,.14);font:600 14px "DM Sans",sans-serif}
@@ -87,11 +89,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </head>
 <body>
 <main>
-<div class="hero"><h1>Clean Plate Club</h1><div class="fam">Stucke Family Plate Hunt</div><div class="num" id="count">0 / 50</div><div class="pc" id="pct">0% complete</div><label class="pl"><span>Player</span><input class="nm" type="text" id="name" placeholder="Your name" maxlength="30"></label>
+<div class="hero"><div class="fam">Stucke Family Plate Hunt</div><h1>Clean Plate Club</h1><div class="num" id="count">0 / 50</div><div class="pc" id="pct">0% complete</div><label class="pl"><span>Player</span><input class="nm" type="text" id="name" placeholder="Your name" maxlength="30"></label>
 <div class="scene"><span class="sun" aria-hidden="true"></span><svg class="m" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58V34L14 28L30 31L52 18L66 24L78 20L98 33L118 27L131 30L160 12L176 22L186 19L214 32L232 26L252 30L274 16L290 24L300 21V58z" fill="#9b5fc0"/><path d="M0 58V40L24 30L33 33L60 14L70 22L76 20L104 38L128 35L142 41L168 24L180 30L186 28L212 42L236 36L248 40L266 26L280 32L300 29V58z" fill="#5f2f95"/><path d="M0 58V44q40-14 80-2t90-4 60 4 70-2v18z" fill="#2b1357"/></svg><div class="road" aria-hidden="true"></div><span class="flag" aria-hidden="true">🏁</span><span class="car" id="car" role="button" tabindex="0" aria-label="Change your car"></span></div></div>
 <div class="ride" id="ride" hidden><b>Pick your ride</b><div class="cars" id="cars"></div><div class="dots" id="dots"></div><button class="b g" id="rdone" style="margin-top:12px">Done</button></div>
 <p class="sub">Tap a state on the map when you spot its license plate. Tap your car to pick a different ride.</p>
 <div class="win" id="win"></div>
+<button class="b" id="newg" style="display:none;margin-top:10px">Start a new game</button>
 
 <svg class="map" id="map" viewBox="0 0 960 600" role="img" aria-label="Map of the United States"></svg>
 <div class="chips" id="chips"><small>Small states:</small></div>
@@ -124,12 +127,25 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </section>
 
 <section class="sec">
+<h2>Records</h2>
+<div id="rec"></div>
+</section>
+
+<section class="sec">
 <h2>Share with the Fam</h2>
 <textarea class="tx" id="msg" rows="4" readonly></textarea>
 <div class="row"><button class="b" id="share">Share my progress</button><span class="hint" id="sst" style="margin:0"></span></div>
 <p class="hint">Send it to your family group chat so everyone can compare scores.</p>
 </section>
 
+<section class="sec">
+<h2>Back up</h2>
+<p class="hint" style="margin:0 0 10px">Save a code with all your plates and records. Paste it later to restore, even on a new phone.</p>
+<div class="row"><button class="b g" id="bk">Copy backup code</button><button class="b g" id="rs">Restore</button></div>
+<textarea class="tx" id="bkt" rows="3" placeholder="Paste a backup code here" style="display:none;margin-top:10px"></textarea>
+<button class="b" id="rsgo" style="display:none">Restore from code</button>
+<p class="hint" id="bks"></p>
+</section>
 <button class="link" id="reset">Reset everything</button>
 <p class="hint">Your list is saved on this device only, so each person tracks their own game.</p>
 <div id="a2hs" style="margin-top:18px"><button class="b" id="a2">Add to Home Screen</button>
@@ -163,7 +179,7 @@ $("psave").onclick=function(){
 $("pdel").onclick=function(){if(sel&&D.found[sel]){delete D.found[sel];save();render();}};
 $("start").onchange=function(){D.start=this.value;save();render();};
 $("reset").onclick=function(){
- if(this.dataset.arm){D={found:{},start:"",name:D.name||"",car:D.car};sel=null;save();this.dataset.arm="";this.textContent="Reset everything";render();}
+ if(this.dataset.arm){D={found:{},start:"",name:D.name||"",car:D.car,runs:D.runs};sel=null;save();this.dataset.arm="";this.textContent="Reset everything";render();}
  else{this.dataset.arm="1";this.textContent="Tap again to erase all progress";var me=this;setTimeout(function(){me.dataset.arm="";me.textContent="Reset everything";},4000);}};
 function render(){
  var keys=Object.keys(D.found),n=keys.length;
@@ -199,6 +215,7 @@ function render(){
   li.appendChild(a);li.appendChild(d);li.onclick=function(){pick(k);};L.appendChild(li);});
  $("empty").style.display=n?"none":"block";
  build();
+ drawRec(done);
 }
 function build(){
  var ks=Object.keys(D.found),n=ks.length,ds=ks.map(function(k){return D.found[k];}).sort(),
@@ -251,6 +268,33 @@ $("car").onclick=toggleRide;$("car").onkeydown=function(e){if(e.key==="Enter"||e
 $("rdone").onclick=function(){$("ride").hidden=true;};
 $("a2").onclick=function(){$("a2h").hidden=!$("a2h").hidden;};
 if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))$("a2hs").style.display="none";
+
+function curRun(){var ks=Object.keys(D.found),ds=ks.map(function(k){return D.found[k];}).sort(),st=D.start||ds[0]||"",en=ds[ds.length-1]||st,c={},b=0;
+ ks.forEach(function(k){var x=D.found[k];c[x]=(c[x]||0)+1;if(c[x]>b)b=c[x];});
+ return{start:st,end:en,days:Math.max(1,diff(st,en)+1),best:b};}
+function drawRec(done){
+ var runs=(D.runs||[]).slice(),el=$("rec");
+ if(done){var cr=curRun();cr.cur=true;runs.push(cr);}
+ $("newg").style.display=done?"":"none";
+ if(!runs.length){el.innerHTML='<p class="hint" style="margin:0">Find all 50 to set your first record. Your fastest time will show up here.</p>';return;}
+ runs.sort(function(a,b){return a.days-b.days;});
+ var top=0;runs.forEach(function(r){if(r.best>top)top=r.best;});
+ if(done&&runs.length>1&&runs[0].cur)$("win").textContent+=" New personal best!";
+ var h='<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="s"><b>'+runs[0].days+'</b><span>fastest, in days</span></div><div class="s"><b>'+runs.length+'</b><span>'+(runs.length===1?"game":"games")+' finished</span></div><div class="s"><b>'+top+'</b><span>most in one day, ever</span></div></div><ul style="margin-top:8px">';
+ runs.forEach(function(r,i){h+='<li style="cursor:auto"><span>'+(i+1)+'. '+fmt(r.start)+' \u2013 '+fmt(r.end)+(r.cur?' (this game)':'')+'</span><span style="color:var(--mut)">'+r.days+(r.days===1?' day':' days')+'</span></li>';});
+ el.innerHTML=h+'</ul>';}
+$("newg").onclick=function(){var b=this;
+ if(b.dataset.arm){D.runs=(D.runs||[]).concat([curRun()]);D.found={};D.start="";sel=null;save();b.dataset.arm="";b.textContent="Start a new game";render();}
+ else{b.dataset.arm="1";b.textContent="Tap again to save this run and start over";setTimeout(function(){b.dataset.arm="";b.textContent="Start a new game";},4000);}};
+$("bk").onclick=async function(){var t="CPC1:"+btoa(unescape(encodeURIComponent(JSON.stringify(D))));
+ try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ try{await navigator.clipboard.writeText(t);$("bks").textContent="Backup code copied. Paste it somewhere safe, like Notes.";}
+ catch(e){$("bkt").style.display="block";$("bkt").value=t;$("bkt").select();$("bks").textContent="Select and copy this code.";}};
+$("rs").onclick=function(){$("bkt").style.display="block";$("bkt").value="";$("rsgo").style.display="inline-block";$("bks").textContent="Paste your backup code, then tap Restore from code. This replaces what is on this phone.";$("bkt").focus();};
+$("rsgo").onclick=function(){try{var t=$("bkt").value.trim().replace(/^CPC1:/,"");var o=JSON.parse(decodeURIComponent(escape(atob(t))));
+ if(!o||typeof o.found!=="object")throw 0;D=o;sel=null;save();$("name").value=D.name||"";applyCar();drawRide();render();
+ $("bks").textContent="Restored!";$("bkt").style.display="none";$("rsgo").style.display="none";}
+ catch(e){$("bks").textContent="That code didn\u2019t work. Make sure you copied all of it.";}};
 load();$("name").value=D.name||"";render();applyCar();drawRide();
 </script>
 </body>
